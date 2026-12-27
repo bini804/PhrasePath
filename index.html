@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhrasePath</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="--a:#6142bd;--t:#eeeaff;--glow:#c6bbff">
+  <header>
+    <nav><b><i>Aa</i>PhrasePath</b><span>LANGUAGE MODELING</span></nav>
+    <h1>Tag a sentence</h1>
+    <p>Train a hidden Markov model and follow the most likely sequence of word classes.</p>
+  </header>
+  <main>
+    <aside><h2>Training examples</h2>
+<label>One sentence per line<textarea id="data" rows="10" spellcheck="false"></textarea></label>
+<small>Use word/TAG pairs separated by spaces. Tags accept 1–6 letters.</small>
+<label>Sentence<input id="phrase" maxlength="1500"></label>
+<label>Additive smoothing<input id="alpha" type="number" min="0.001" max="10" step="0.01"></label>
+<button class="primary" id="go">Train and tag →</button>
+
+      <div class="row"><button id="reset">Load example</button><button id="save">Export JSON ↓</button></div>
+      <div id="notice" role="alert"></div>
+    </aside>
+    <section aria-label="Analysis">
+      <div id="metrics" class="metrics" aria-live="polite"></div>
+      
+<div class="row"><h2>Best tag sequence</h2><span class="badge">Viterbi decoding</span></div>
+<div id="tokens"></div>
+<h2>Score by word</h2>
+<p>Each cell shows the best log score up to that word. Purple marks the final path. Select a cell to inspect it.</p>
+<div class="scroll" id="grid"></div>
+<article id="detail"></article>
+<small>Scores use natural logs. Higher is better. The final score includes the sentence ending.</small>
+
+    </section>
+  </main>
+  <footer class="row"><span>ASTRA LABS　 /　 PhrasePath</span><span>Runs locally · No account needed</span></footer>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
